@@ -213,17 +213,90 @@ export default function HomePage() {
     return (
       <div style={{
         minHeight: '100vh',
-        background: '#0a0a0a',
+        background: '#030712',
         display: 'flex',
+        flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
-        color: '#a3a3a3',
-        fontFamily: 'sans-serif'
+        gap: '2rem',
+        fontFamily: "'Outfit', 'Inter', sans-serif",
       }}>
-        Loading portfolio details...
+        {/* Animated spinner */}
+        <div style={{ position: 'relative', width: '72px', height: '72px' }}>
+          {/* Outer ring - spinning */}
+          <div style={{
+            position: 'absolute',
+            inset: 0,
+            borderRadius: '50%',
+            border: '3px solid transparent',
+            borderTopColor: '#8b5cf6',
+            borderRightColor: '#7c3aed',
+            animation: 'spin 1s linear infinite',
+          }} />
+          {/* Middle ring - slower reverse spin */}
+          <div style={{
+            position: 'absolute',
+            inset: '10px',
+            borderRadius: '50%',
+            border: '2px solid transparent',
+            borderTopColor: 'rgba(167,139,250,0.5)',
+            animation: 'spinReverse 1.5s linear infinite',
+          }} />
+          {/* Center dot */}
+          <div style={{
+            position: 'absolute',
+            inset: '28px',
+            borderRadius: '50%',
+            background: '#8b5cf6',
+            boxShadow: '0 0 16px rgba(139,92,246,0.8)',
+            animation: 'pulse 1.5s ease-in-out infinite',
+          }} />
+        </div>
+
+        {/* Text */}
+        <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <p style={{ color: '#e2d9f3', fontSize: '1.1rem', fontWeight: 600, letterSpacing: '0.01em' }}>
+            Loading Portfolio...
+          </p>
+          <p style={{ color: '#64748b', fontSize: '0.82rem', maxWidth: '280px', lineHeight: 1.6 }}>
+            Vui lòng đợi khoảng <span style={{ color: '#a78bfa', fontWeight: 600 }}>30–60 giây</span> nhé!
+          </p>
+        </div>
+
+        {/* Pulsing dots */}
+        <div style={{ display: 'flex', gap: '8px' }}>
+          {[0, 1, 2].map(i => (
+            <div key={i} style={{
+              width: '8px',
+              height: '8px',
+              borderRadius: '50%',
+              background: '#8b5cf6',
+              opacity: 0.3,
+              animation: `dotPulse 1.2s ease-in-out ${i * 0.2}s infinite`,
+            }} />
+          ))}
+        </div>
+
+        <style>{`
+          @keyframes spin {
+            to { transform: rotate(360deg); }
+          }
+          @keyframes spinReverse {
+            to { transform: rotate(-360deg); }
+          }
+          @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+          }
+          @keyframes dotPulse {
+            0%, 100% { opacity: 0.2; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-4px); }
+          }
+        `}</style>
       </div>
     );
   }
+
 
   return (
     <>

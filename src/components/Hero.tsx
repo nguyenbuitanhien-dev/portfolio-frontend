@@ -57,37 +57,60 @@ export default function Hero({ profile, typingText }: HeroProps) {
                 zIndex: 2
               }}
             />
-            {/* Callout bubble */}
+            {/* Callout - floating text + curved arrow like reference image */}
             <div style={{
               position: 'absolute',
-              top: '12%',
-              right: '-20px',
-              background: 'rgba(15,12,41,0.85)',
-              backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(139,92,246,0.2)',
-              borderRadius: '0.75rem',
-              padding: '0.6rem 1rem',
-              fontSize: '0.88rem',
-              color: 'var(--text-secondary)',
-              whiteSpace: 'nowrap',
-              zIndex: 3,
-              boxShadow: '0 4px 20px rgba(0,0,0,0.3)'
+              top: '-30px',
+              right: '-80px',
+              zIndex: 5,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              pointerEvents: 'none'
             }}>
-              Hello! I Am{' '}
-              <span style={{ color: 'var(--primary)', fontWeight: 600 }}>
-                {firstName || profile.fullName}
-              </span>
-              {/* Arrow */}
-              <div style={{
-                position: 'absolute',
-                bottom: '-8px',
-                left: '20px',
-                width: 0,
-                height: 0,
-                borderLeft: '8px solid transparent',
-                borderRight: '8px solid transparent',
-                borderTop: '8px solid rgba(139,92,246,0.2)'
-              }} />
+              {/* Text label */}
+              <p style={{
+                fontSize: '1rem',
+                fontWeight: 500,
+                color: '#e2d9f3',
+                whiteSpace: 'nowrap',
+                marginBottom: '4px',
+                letterSpacing: '0.01em',
+                fontFamily: "'Outfit', sans-serif",
+              }}>
+                Hello! I Am{' '}
+                <span style={{
+                  background: 'linear-gradient(90deg, #a78bfa, #8b5cf6)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  fontWeight: 700,
+                }}>
+                  {profile.fullName}
+                </span>
+              </p>
+              {/* Curved arrow SVG pointing down-left to avatar */}
+              <svg
+                width="90"
+                height="70"
+                viewBox="0 0 90 70"
+                fill="none"
+                style={{ marginLeft: '10px' }}
+              >
+                <path
+                  d="M 75 5 C 60 10, 20 20, 10 58"
+                  stroke="#a78bfa"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+                {/* Arrowhead at bottom-left */}
+                <path
+                  d="M 10 58 L 4 46 M 10 58 L 22 52"
+                  stroke="#a78bfa"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
             </div>
           </div>
 
